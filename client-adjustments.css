@@ -1,0 +1,187 @@
+/* ==========================================================
+   AJUSTES SOLICITADOS PELO CLIENTE — DEZ/2026
+   1. Quebras de linha controladas
+   2. Cabeçalho mais leve, baixo e integrado ao hero
+   3. Estrutura preparada para os certificados oficiais
+========================================================== */
+
+/* Nunca corta palavras no meio em menus, selos ou indicadores. */
+.topbar nav a,
+.topbar .login,
+.topbar .contact,
+.partner,
+.trust span,
+.modules-hero-foot span,
+.training-page-foot span {
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+li {
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+/* Selo SAP já utilizado no site oficial, com identificação complementar. */
+.certificate-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  padding: 6px 14px 6px 7px;
+  background: rgba(5, 23, 45, 0.76);
+  border-color: rgba(248, 180, 28, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.certificate-summary img {
+  display: block;
+  width: 50px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.certificate-summary span,
+.certificate-summary strong {
+  font: inherit;
+  color: inherit;
+}
+
+.certificate-summary strong {
+  font-weight: 800;
+}
+
+/* Indicadores completos, com quebras apenas nos pontos planejados. */
+.trust {
+  grid-template-columns: max-content max-content max-content minmax(240px, 1fr);
+  gap: clamp(28px, 3.4vw, 58px);
+}
+
+.trust > div {
+  min-width: max-content;
+}
+
+.trust span {
+  width: auto;
+  max-width: none;
+  min-width: 112px;
+  white-space: nowrap;
+}
+
+/* Cabeçalho desktop mais compacto e translúcido. */
+@media (min-width: 1025px) {
+  .topbar {
+    height: 88px;
+    grid-template-columns: 132px minmax(0, 1fr) auto;
+    gap: clamp(20px, 2.2vw, 34px);
+    padding-inline: clamp(28px, 5vw, 84px);
+    border-bottom: 1px solid #ffffff1a;
+    background: rgba(7, 18, 33, 0.76);
+    box-shadow: 0 10px 35px rgba(2, 8, 18, 0.12);
+    backdrop-filter: blur(14px) saturate(125%);
+    -webkit-backdrop-filter: blur(14px) saturate(125%);
+  }
+
+  .topbar .brand img {
+    width: 104px;
+    height: 76px;
+  }
+
+  .topbar nav {
+    gap: clamp(20px, 2vw, 35px);
+    font-size: 14px;
+  }
+
+  .topbar nav a {
+    padding: 35px 0 31px;
+    white-space: nowrap;
+  }
+
+  .topbar nav a.active::after {
+    bottom: 18px;
+  }
+
+  .topbar .actions {
+    gap: clamp(16px, 1.8vw, 25px);
+  }
+
+  .topbar .login {
+    font-size: 14px;
+  }
+
+  .topbar .contact {
+    min-height: 48px;
+    padding-inline: 20px;
+    gap: 14px;
+    font-size: 14px;
+  }
+
+  .grid {
+    inset-block-start: 88px;
+  }
+
+  .content {
+    padding-top: clamp(145px, 17vh, 185px);
+  }
+
+  .about-hero,
+  .expertise-hero,
+  .modules-hero {
+    padding-top: 125px;
+  }
+
+  .training-page-hero {
+    padding-top: 128px;
+  }
+}
+
+/* Tablets: mantém os indicadores legíveis sem letras isoladas. */
+@media (min-width: 681px) and (max-width: 1024px) {
+  .trust {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .trust p {
+    display: none;
+  }
+
+  .trust > div {
+    min-width: 0;
+  }
+
+  .trust span {
+    min-width: 0;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 680px) {
+  .certificate-summary {
+    max-width: 100%;
+    gap: 6px;
+    white-space: normal;
+    padding: 5px 10px 5px 5px;
+  }
+
+  .certificate-summary img {
+    width: 42px;
+    height: 25px;
+  }
+
+  .certificate-summary span,
+  .certificate-summary strong {
+    white-space: nowrap;
+  }
+}
